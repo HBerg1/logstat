@@ -1,0 +1,16 @@
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  concurrency-*,
+  cppcoreguidelines-owning-memory,
+  cppcoreguidelines-no-malloc,
+  cppcoreguidelines-avoid-non-const-global-variables,
+  modernize-use-nodiscard,
+  modernize-use-override,
+  performance-*,
+  readability-container-size-empty,
+  -bugprone-easily-swappable-parameters
+WarningsAsErrors: 'bugprone-*,cert-*,concurrency-*,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc'
+HeaderFilterRegex: '.*/(src|tests|tools)/.*'

@@ -5,11 +5,11 @@ Statuts : `todo` · `doing` · `done` (preuve = commande réellement lancée). T
 ## Étape B — Fondations
 | Id | Tâche | Dép. | Parallélisable | Statut | Validation |
 |---|---|---|---|---|---|
-| B1 | `git init`, config locale, `.gitignore`, LICENSE MIT, dépôt privé `gh repo create logstat --private`, vérif attribution Claude Code désactivée | A validée | non (base de tout) | todo | `git log -1 --format=%B` sans mention d'IA ; `gh repo view --json isPrivate` = true |
-| B2 | `CMakeLists.txt` + `CMakePresets.json` (debug, release, asan-ubsan, tsan), squelette `src/` `tests/` `tools/` | B1 | non | todo | 4 presets configurent et compilent |
-| B3 | `.clang-format`, `.clang-tidy`, GoogleTest via FetchContent, 1 test factice | B2 | non (touche le même CMake) | todo | `ctest` vert sur les 4 presets |
-| B4 | `README.md`, `CLAUDE.md` (court), docs/HANDOFF.md | B3 | oui (docs seuls) mais trivial | todo | relecture |
-| B5 | CI GitHub Actions : release → asan-ubsan → tsan | B3 | non | todo | `gh run list` : 3 jobs verts |
+| B1 | `git init`, config locale, `.gitignore`, LICENSE MIT, dépôt privé `gh repo create logstat --private`, vérif attribution Claude Code désactivée | A validée | non (base de tout) | done | `git log -1 --format=%B` sans mention d'IA ; `gh repo view --json isPrivate` = true |
+| B2 | `CMakeLists.txt` + `CMakePresets.json` (debug, release, asan-ubsan, tsan), squelette `src/` `tests/` `tools/` | B1 | non | done | 4 presets configurent et compilent |
+| B3 | `.clang-format`, `.clang-tidy`, GoogleTest via FetchContent, 1 test factice | B2 | non (touche le même CMake) | done | `ctest` vert sur les 4 presets |
+| B4 | `README.md`, `CLAUDE.md` (court), docs/HANDOFF.md | B3 | oui (docs seuls) mais trivial | done | relecture |
+| B5 | CI GitHub Actions : release → asan-ubsan → tsan | B3 | non | doing (CI écrite, non vérifiée) | `gh run list` : 3 jobs verts |
 
 ## Étape C — Exécution
 | Id | Tâche | Dép. | Parallélisable | Statut | Validation |

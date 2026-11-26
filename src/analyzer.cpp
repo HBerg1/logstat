@@ -21,11 +21,10 @@ void handle_line(std::string_view line, Stats& out) {
   }
 }
 
-// Fusionne les partiels (après la fin de tous les threads) et rend le résultat canonique.
+// Fusionne les partiels (après la fin de tous les threads). L'ordre des latences n'est pas défini.
 Stats merge_all(const std::vector<Stats>& partials) {
   Stats total;
   for (const Stats& p : partials) total.merge(p);
-  total.finalize();
   return total;
 }
 
@@ -55,7 +54,6 @@ void process_block(std::string_view data, std::size_t begin, std::size_t end, St
 Stats analyze_sequential(std::string_view data) {
   Stats s;
   process_block(data, 0, data.size(), s);
-  s.finalize();
   return s;
 }
 

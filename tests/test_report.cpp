@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <vector>
 
 #include "report.hpp"
@@ -81,4 +82,40 @@ TEST(Format, JsonEscapesUrls) {
   s.add({"/a\"b\\c\x01\xC3\xA9", 0, 1000, 200, false});
   const std::string j = format_json(summarize(s, 10));
   EXPECT_NE(j.find("\"url\": \"/a\\\"b\\\\c\\u0001\\u00c3\\u00a9\""), std::string::npos) << j;
+}
+
+// La sélection (nth_element) doit donner les mêmes valeurs qu'un tri complet.
+TEST(Summarize, SelectionMatchesFullSort) {
+  Stats s;
+  std::uint32_t x = 12345;
+  for (int i = 0; i < 1000; ++i) {
+    x = x * 1664525U + 1013904223U;
+    s.add({"/a", 0, x % 5000, 200, false});
+  }
+  std::vector<std::uint32_t> sorted = s.latencies;
+  std::ranges::sort(sorted);
+  const Summary sum = summarize(s, 1);
+  if (!sum.latency) {
+    FAIL() << "latence absente";
+    return;
+  }
+  EXPECT_EQ(sum.latency->p50_us, percentile_nearest_rank(sorted, 50));
+  EXPECT_EQ(sum.latency->p95_us, percentile_nearest_rank(sorted, 95));
+  EXPECT_EQ(sum.latency->p99_us, percentile_nearest_rank(sorted, 99));
+  EXPECT_EQ(sum.latency->max_us, sorted.back());
+}
+
+TEST(Summarize, SelectionOnTinyInputs) {
+  for (std::uint32_t n = 1; n <= 5; ++n) {
+    Stats s;
+    for (std::uint32_t i = n; i >= 1; --i) s.add({"/a", 0, i * 10, 200, false});
+    const Summary sum = summarize(s, 1);
+    if (!sum.latency) {
+      FAIL() << "latence absente";
+      return;
+    }
+    EXPECT_EQ(sum.latency->max_us, n * 10);
+    EXPECT_EQ(sum.latency->p99_us, n * 10);
+    EXPECT_EQ(sum.latency->p50_us, ((n + 1) / 2) * 10);
+  }
 }

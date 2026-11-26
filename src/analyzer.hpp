@@ -32,7 +32,7 @@ void process_block(std::string_view data, std::size_t begin, std::size_t end, St
 // Modèle 1 : N tranches statiques, un thread chacune.
 [[nodiscard]] Stats analyze_static(std::string_view data, std::size_t threads);
 
-// Dispatch selon le modèle ; le résultat est finalisé (canonique).
+// Dispatch selon le modèle. Pour comparer deux Stats avec ==, appeler finalize() sur chacun.
 [[nodiscard]] Stats analyze(std::string_view data, const AnalyzeOptions& options);
 
 }  // namespace logstat

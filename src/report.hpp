@@ -50,7 +50,7 @@ struct Summary {
 [[nodiscard]] std::uint32_t percentile_nearest_rank(std::span<const std::uint32_t> sorted,
                                                     unsigned p);
 
-// Trie les latences de `stats` sur place (d'où la référence non const).
+// Réordonne les latences de `stats` sur place (sélection des percentiles) : référence non const.
 [[nodiscard]] Summary summarize(Stats& stats, std::size_t top);
 
 [[nodiscard]] std::string format_minute(std::int64_t minute);  // "2026-11-26 14:03"

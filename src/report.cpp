@@ -46,10 +46,15 @@ void json_string(std::string& out, std::string_view s) {
 
 }  // namespace
 
+namespace {
+// Rang (1..n) du percentile « nearest-rank » : ceil(p * n / 100).
+std::size_t nearest_rank(std::size_t n, unsigned p) {
+  return std::clamp<std::size_t>((static_cast<std::size_t>(p) * n + 99) / 100, 1, n);
+}
+}  // namespace
+
 std::uint32_t percentile_nearest_rank(std::span<const std::uint32_t> sorted, unsigned p) {
-  const std::size_t n = sorted.size();
-  const std::size_t rank = (static_cast<std::size_t>(p) * n + 99) / 100;  // ceil(p*n/100)
-  return sorted[std::clamp<std::size_t>(rank, 1, n) - 1];
+  return sorted[nearest_rank(sorted.size(), p) - 1];
 }
 
 Summary summarize(Stats& stats, std::size_t top) {

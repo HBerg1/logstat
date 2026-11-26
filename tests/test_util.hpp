@@ -6,6 +6,8 @@
 #include <string>
 #include <string_view>
 
+#include "stats.hpp"
+
 // Fichier temporaire supprimé à la destruction. `name` doit être unique par test.
 class TempFile {
  public:
@@ -29,3 +31,9 @@ class TempFile {
 
 inline constexpr std::string_view kGoodLine =
     R"(192.0.2.17 - - [26/Nov/2026:14:03:07 +0000] "GET /api/items?id=42 HTTP/1.1" 200 5123 0.042)";
+
+// Forme canonique (latences triées) pour comparer deux résultats avec ==.
+inline logstat::Stats canon(logstat::Stats s) {
+  s.finalize();
+  return s;
+}

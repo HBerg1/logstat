@@ -1,0 +1,12 @@
+# build
+/build/
+/build-*/
+CMakeUserPresets.json
+compile_commands.json
+# logs générés
+*.log
+/data/
+# divers
+.cache/
+.vscode/
+.idea/

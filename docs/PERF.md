@@ -69,3 +69,59 @@ Teste l'équilibrage de charge. 9 exécutions, médiane.
 - Lecture disque à froid (le fichier était en cache de pages).
 - Une seule machine ; logs synthétiques uniquement.
 - Pas de profil au niveau instruction (perf) : l'analyse par phase est une mesure de temps, pas une preuve de cause.
+
+## Logs « réalistes » (`tools/realgen.py`, 26/11/2026)
+Objectif : sortir du cas régulier de `loggen` et voir la différence entre `blocks` (compteur atomique) et `pool` (file sous mutex).
+
+**Fichier** : `python3 tools/realgen.py data/real.log --lines 2000000` (graine 2026, 213 198 399 octets, 2 000 000 lignes). Traits : 187 464 URL distinctes (popularité Zipf, identifiants, paramètres de requête), longueurs de ligne de 0 à 70 071 octets (médiane 100, p99 145), trafic par rafales sur 24 h, latences à longue traîne (p50 38 ms, p95 543 ms, p99 1 401 ms), robots et scanners, une zone corrompue de 6 000 lignes consécutives, 2 lignes géantes (> 64 Kio), 28 latences plafonnées. 10 077 lignes invalides. Adresses : plages de documentation uniquement. Limite : le format de `logstat` n'a pas de champs referer/user-agent, donc la variété de longueur vient surtout des URL.
+
+**Exactitude** : sur ce fichier, blocks/pool/static à 2, 8 et 16 threads et blocs de 16 Kio ou 4 Mio donnent le même sha256 que `sequential` (18 combinaisons, 0 différence) ; ASan/UBSan et TSan : 0 octet sur stderr.
+
+**Méthode** : 15 tours entrelacés (chaque tour exécute toutes les configurations dans l'ordre), 1 échauffement, médiane. Même machine et mêmes conditions que plus haut. `sequential` = 506 ms, pic 265 Mio.
+
+| threads | taille de bloc | blocks (ms) | pool (ms) | pool vs blocks |
+|---|---|---|---|---|
+| 2 | 16 Kio | 380 | 383 | +0,6 % |
+| 2 | 256 Kio | 367 | 400 | +8,9 % |
+| 2 | 4 Mio | 387 | 373 | -3,6 % |
+| 4 | 16 Kio | 297 | 302 | +1,8 % |
+| 4 | 256 Kio | 292 | 297 | +1,7 % |
+| 4 | 4 Mio | 300 | 295 | -1,5 % |
+| 8 | 16 Kio | 282 | 295 | +4,5 % |
+| 8 | 256 Kio | 278 | 282 | +1,4 % |
+| 8 | 4 Mio | 278 | 291 | +4,7 % |
+| 16 | 16 Kio | 280 | 423 | +50,9 % |
+| 16 | 256 Kio | 276 | 285 | +3,2 % |
+| 16 | 4 Mio | 281 | 285 | +1,5 % |
+
+Écart-type des configurations : 20 à 55 ms (jusqu'à 99 ms pour blocks 16 threads / 16 Kio). Les écarts de quelques % ne sont pas significatifs. `static` : 383 / 306 / 284 / 283 ms à 2 / 4 / 8 / 16 threads. Accélération maximale : x1,8 (contre x3 à x3,4 sur `loggen`).
+
+**Confirmation ciblée sur les petits blocs** (21 tours entrelacés par ligne, médiane ; 213 Mo découpés en N tâches) :
+
+| threads | bloc | tâches | blocks (ms) | pool (ms) | pool vs blocks |
+|---|---|---|---|---|---|
+| 8 | 4 Kio | 52 050 | 293 | 334 | +14 % |
+| 8 | 16 Kio | 13 012 | 317 | 315 | -1 % |
+| 8 | 64 Kio | 3 253 | 307 | 301 | -2 % |
+| 16 | 4 Kio | 52 050 | 330 | 1 052 | **+219 %** |
+| 16 | 16 Kio | 13 012 | 319 | 461 | **+45 %** |
+| 16 | 64 Kio | 3 253 | 303 | 312 | +3 % |
+
+### Ce que cela montre
+1. **La différence entre les deux modèles n'apparaît que dans un cas** : beaucoup de petites tâches (≥ ~13 000) avec beaucoup de threads (16). Le pool prend un mutex à chaque tâche (une fois pour soumettre, une fois pour prendre, une fois pour finir) ; avec 16 threads qui se disputent ce mutex, le temps explose (jusqu'à x3,2 plus lent). Le compteur atomique de `blocks` n'est pas touché. Avec des blocs ≥ 64 Kio (le défaut est 4 Mio), les deux modèles sont équivalents. **Explication = hypothèse** (contention sur le mutex et les réveils de `condition_variable`) : non prouvée par un profil.
+2. **Pas de gain mesuré du pool** nulle part. Le choix du défaut `blocks` est confirmé.
+3. **Plafond x1,8 : ce n'est pas le modèle de parallélisme qui limite**, c'est la queue séquentielle. Mesure par phase (programme jetable, médiane de 2 passages, blocs de 4 Mio) :
+
+| threads | phase parallèle (ms) | fusion (ms) | résumé (ms) | destruction (ms) | entrées d'URL cumulées dans les partiels |
+|---|---|---|---|---|---|
+| 1 | 367–379 | 41–42 | 42 | 29–30 | 187 461 |
+| 2 | 163–175 | 39–44 | 42–45 | 32–36 | 258 581 |
+| 4 | 91–101 | 37–39 | 44–50 | 45–54 | 334 405 |
+| 8 | 57–94 | 55–102 | 42–56 | 46–78 | 411 606 |
+| 16 | 38–55 | 67–106 | 46–59 | 50–71 | 490 890 |
+
+   La phase parallèle passe bien à l'échelle (367 à 38 ms). Mais fusion + résumé + destruction font 110 ms à 1 thread et 160 à 250 ms à 8 ou 16 threads : ils grossissent avec N parce que chaque thread garde SA table d'URL (187 000 entrées au total à 1 thread, 490 000 à 16 threads). C'est le coût « mémoire × N » prévu en D-05. Mesures bruitées (les deux passages diffèrent beaucoup à 8 et 16 threads). Pic mémoire : 291 Mio à 2 threads, 313 Mio à 16.
+4. **Piste non appliquée** (à décider) : réduire cette queue séquentielle (fusion en arbre parallèle, ou ne pas détruire les tables à la sortie). Gain potentiel estimé non mesuré.
+
+### Limites
+Logs synthétiques (même s'ils imitent des traits réels), fichier lu depuis le cache de pages, un seul poste, pas de profil au niveau instruction.

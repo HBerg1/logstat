@@ -50,6 +50,7 @@ Commande : `python3 tools/bench.py build/release/logstat data/a.log --runs 9` (m
 - Ce qui limite : la loi d'Amdahl (≈ 30 ms séquentiels : fusion, résumé, démarrage) et le SMT (16 threads logiques = 8 cœurs physiques).
 - Sur un fichier inégal, `blocks` et `pool` battent `static` ; `blocks` ≈ `pool`. Détails, avant/après et limites : `docs/PERF.md`.
 - Les valeurs absolues dérivent d'une série à l'autre sur ce poste : comparez toujours dans une même série.
+- Sur un log plus réaliste (`tools/realgen.py`, 2 M lignes, 187 000 URL distinctes) le gain tombe à x1,8 : la fusion séquentielle des tables d'URL domine. `blocks` ≈ `pool`, sauf `pool` avec de très petits blocs et 16 threads (jusqu'à 3 fois plus lent). Voir `docs/PERF.md`.
 
 ## Documentation
 `docs/SPEC.md`, `docs/PLAN.md`, `docs/DECISIONS.md`, `docs/TASKS.md`, `docs/PERF.md`, `docs/ERRORS.md`.

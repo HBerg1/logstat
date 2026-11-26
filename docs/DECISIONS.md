@@ -67,3 +67,8 @@ Statut : **PROPOSÉ** = en attente de votre accord. Chaque entrée : contexte, o
 - (b) : +4,5 % en mono-thread, +9 à +10 % à 8 et 16 threads (A/B entrelacé, 15 paires), mêmes résultats exacts (test de comparaison avec un tri complet, plus une vérification Python indépendante). (c) : plus de code, gain non mesuré.
 - Choix : **(b)**. Coût : `Stats` n'est plus canonique après l'analyse ; les tests comparent via `finalize()`.
 - Révision : si le séquentiel final (fusion, JSON) redevient le facteur limitant.
+
+## D-02 (confirmation sur logs réalistes, 26/11/2026)
+- Mesure (docs/PERF.md, section « Logs réalistes ») : `blocks` et `pool` sont équivalents avec des blocs ≥ 64 Kio (défaut : 4 Mio). Avec de très petites tâches et 16 threads, `pool` devient jusqu'à 3,2 fois plus lent (4 Kio : 1 052 ms contre 330 ms) ; `blocks` n'est pas affecté.
+- Décision inchangée : `blocks` reste le défaut ; `pool` reste une variante pédagogique, sans gain mesuré. Aucune protection codée contre les petits blocs (le défaut est sûr) : si `--block-size` est mis très bas avec `--model pool`, c'est un choix de l'utilisateur.
+- Nouveau constat (D-05) : le coût « un partiel par thread » devient la limite sur un log à forte cardinalité d'URL (fusion + résumé + destruction = 160 à 250 ms à 8 ou 16 threads, contre 110 ms à 1 thread). Piste à décider : fusion parallèle en arbre. Non appliquée faute de décision.

@@ -22,15 +22,21 @@ endif()
 
 find_package(Threads REQUIRED)
 
-add_library(logstat_core src/version.cpp)
+add_library(logstat_core
+  src/version.cpp src/line_parser.cpp src/stats.cpp src/chunker.cpp src/file_source.cpp
+  src/thread_pool.cpp src/analyzer.cpp src/report.cpp src/cli.cpp)
 target_include_directories(logstat_core PUBLIC src)
 target_link_libraries(logstat_core PUBLIC logstat_options Threads::Threads)
 
 add_executable(logstat src/main.cpp)
 target_link_libraries(logstat PRIVATE logstat_core)
 
+add_library(loggen_core tools/loggen_lib.cpp)
+target_include_directories(loggen_core PUBLIC tools src)
+target_link_libraries(loggen_core PUBLIC logstat_options)
+
 add_executable(loggen tools/loggen.cpp)
-target_link_libraries(loggen PRIVATE logstat_options)
+target_link_libraries(loggen PRIVATE loggen_core)
 
 enable_testing()
 add_subdirectory(tests)

@@ -14,16 +14,16 @@ Statuts : `todo` · `doing` · `done` (preuve = commande réellement lancée). T
 ## Étape C — Exécution
 | Id | Tâche | Dép. | Parallélisable | Statut | Validation |
 |---|---|---|---|---|---|
-| C1 | Analyse d'une ligne (`line_parser`), tests d'abord (valides, invalides, limites §5) | B5 | non | todo | tests verts, 3 sanitizers |
-| C2 | `Stats` (add, merge) + `report` percentiles (nearest-rank) | C1 | non | todo | tests unitaires dont merge commutatif |
-| C3 | `MappedFile` RAII + `analyze_sequential` = RÉFÉRENCE | C2 | non | todo | tests sur petits fichiers, fichier vide, dernière ligne sans `\n`, `\r\n` |
-| C4 | `chunker` (blocs alignés sur les lignes) | C3 | non | todo | propriété : union des blocs = toutes les lignes, une fois chacune, tailles de bloc 1,2,3,7,… |
-| C5 | `analyze_parallel` (threads, partiels, fusion) | C4 | non | todo | test d'équivalence N=1,2,4,8 = référence ; TSan propre |
-| C5b | Variante `analyze_pool` : pool de threads + file de tâches sous mutex (`jthread`, `condition_variable`), même fonction `process(bloc, stats)` | C5 | non | todo | équivalence N=1,2,4,8 = référence ; TSan propre ; verrou documenté |
-| C5c | Variante `analyze_static` : N tranches statiques (référence de comparaison, ~10 lignes) | C5 | non | todo | équivalence N=1,2,4,8 = référence ; TSan propre |
-| C6 | `report` texte + JSON | C2 | oui (indépendant de C3–C5) | todo | tests de sortie, JSON valide (vérifié avec `python3 -m json.tool`) |
-| C7 | `cli` + `main` (option interne `--model` pour choisir le modèle, utilisée par les mesures) | C5, C5b, C6 | non | todo | tests d'options, codes de sortie 0/1/2 |
-| C8 | `tools/loggen` reproductible (graine fixe, 1 M lignes) | C1 | oui (indépendant de C2–C7) | todo | deux générations → `sha256sum` identiques |
+| C1 | Analyse d'une ligne (`line_parser`), tests d'abord (valides, invalides, limites §5) | B5 | non | done | tests verts, 3 sanitizers |
+| C2 | `Stats` (add, merge) + `report` percentiles (nearest-rank) | C1 | non | done | tests unitaires dont merge commutatif |
+| C3 | `MappedFile` RAII + `analyze_sequential` = RÉFÉRENCE | C2 | non | done | tests sur petits fichiers, fichier vide, dernière ligne sans `\n`, `\r\n` |
+| C4 | `chunker` (blocs alignés sur les lignes) | C3 | non | done | propriété : union des blocs = toutes les lignes, une fois chacune, tailles de bloc 1,2,3,7,… |
+| C5 | `analyze_parallel` (threads, partiels, fusion) | C4 | non | done | test d'équivalence N=1,2,4,8 = référence ; TSan propre |
+| C5b | Variante `analyze_pool` : pool de threads + file de tâches sous mutex (`jthread`, `condition_variable`), même fonction `process(bloc, stats)` | C5 | non | done | équivalence N=1,2,4,8 = référence ; TSan propre ; verrou documenté |
+| C5c | Variante `analyze_static` : N tranches statiques (référence de comparaison, ~10 lignes) | C5 | non | done | équivalence N=1,2,4,8 = référence ; TSan propre |
+| C6 | `report` texte + JSON | C2 | oui (indépendant de C3–C5) | done | tests de sortie, JSON valide (vérifié avec `python3 -m json.tool`) |
+| C7 | `cli` + `main` (option interne `--model` pour choisir le modèle, utilisée par les mesures) | C5, C5b, C6 | non | done | tests d'options, codes de sortie 0/1/2 |
+| C8 | `tools/loggen` reproductible (graine fixe, 1 M lignes) | C1 | oui (indépendant de C2–C7) | done | deux générations → `sha256sum` identiques |
 | C9 | Mesures 1/2/4/8/16 threads pour chaque modèle (blocs+atomique, pool, et tranches statiques en référence), ≥ 5 exécutions, médiane, écart, pic mémoire (`/usr/bin/time -v`) ; seul sur la machine | C7, C8 | **non** (la mesure exige la machine seule) | todo | tableau dans README + commande exacte |
 | C10 | Optimisations justifiées par C9 uniquement (sinon « aucune ») | C9 | non | todo | gain mesuré avant/après |
 

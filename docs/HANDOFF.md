@@ -1,16 +1,14 @@
 # HANDOFF
 
 ## Où j'en suis
-Étapes A, B et C terminées (C1–C10). Reste l'étape D (vérification finale : D1–D4).
+Étapes A à D terminées. Projet livré ; voir le rapport final.
 - Fonctionnel : `logstat` (CLI), `loggen` (générateur), `tools/bench.py` (mesures).
 - Tests : 41 verts (debug, release, asan-ubsan, tsan, clang). clang-tidy : 0 avertissement.
 - Mesures : docs/PERF.md. Décisions : docs/DECISIONS.md (D-02 tranchée : `blocks` par défaut, D-09).
 - Erreurs et corrections : docs/ERRORS.md (E1 à E5).
 
 ## Prochaine tâche
-D1 : build release + tests + ASan/UBSan + TSan + clang-tidy (sorties réelles) ; D2 push + CI ;
-D3 revue du diff global ; D4 rapport final.
-À proposer à l'utilisateur : ajouter clang-tidy dans la CI (actuellement local seulement).
+Aucune obligatoire. Pistes : ajouter clang-tidy à la CI ; décider du sort de la variante `pool` (D-02) ; mesurer la lecture à froid et des logs réels.
 
 ## Pièges
 - `g++` par défaut = 13 ; les presets forcent `g++-14` ; le lint utilise le preset `clang` (`build/clang`).

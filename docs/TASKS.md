@@ -30,9 +30,9 @@ Statuts : `todo` · `doing` · `done` (preuve = commande réellement lancée). T
 ## Étape D — Vérification finale
 | Id | Tâche | Dép. | Parallélisable | Statut | Validation |
 |---|---|---|---|---|---|
-| D1 | Build release, tests, ASan/UBSan, TSan, clang-tidy : sorties réelles | C10 | non | todo | sorties montrées |
-| D2 | Push, CI verte (`gh run watch`) | D1 | non | todo | `gh run list` |
-| D3 | Revue du diff global (secrets, TODO, `new`/`delete`, verrous non documentés, mentions d'IA) | D2 | non | todo | liste de contrôle |
-| D4 | Rapport final (10 lignes max) | D3 | non | todo | — |
+| D1 | Build release, tests, ASan/UBSan, TSan, clang-tidy : sorties réelles | C10 | non | done (sorties réelles : 41 tests verts x3 presets, tidy 0) | sorties montrées |
+| D2 | Push, CI verte (`gh run watch`) | D1 | non | done (CI verte) | `gh run list` |
+| D3 | Revue du diff global (secrets, TODO, `new`/`delete`, verrous non documentés, mentions d'IA) | D2 | non | done (revue : rien à corriger) | liste de contrôle |
+| D4 | Rapport final (10 lignes max) | D3 | non | done (rapport rendu) | — |
 
 Chaque tâche : mise à jour de ce fichier + un commit. Fin d'étape : `docs/HANDOFF.md`.

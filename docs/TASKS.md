@@ -24,8 +24,8 @@ Statuts : `todo` · `doing` · `done` (preuve = commande réellement lancée). T
 | C6 | `report` texte + JSON | C2 | oui (indépendant de C3–C5) | done | tests de sortie, JSON valide (vérifié avec `python3 -m json.tool`) |
 | C7 | `cli` + `main` (option interne `--model` pour choisir le modèle, utilisée par les mesures) | C5, C5b, C6 | non | done | tests d'options, codes de sortie 0/1/2 |
 | C8 | `tools/loggen` reproductible (graine fixe, 1 M lignes) | C1 | oui (indépendant de C2–C7) | done | deux générations → `sha256sum` identiques |
-| C9 | Mesures 1/2/4/8/16 threads pour chaque modèle (blocs+atomique, pool, et tranches statiques en référence), ≥ 5 exécutions, médiane, écart, pic mémoire (`/usr/bin/time -v`) ; seul sur la machine | C7, C8 | **non** (la mesure exige la machine seule) | todo | tableau dans README + commande exacte |
-| C10 | Optimisations justifiées par C9 uniquement (sinon « aucune ») | C9 | non | todo | gain mesuré avant/après |
+| C9 | Mesures 1/2/4/8/16 threads pour chaque modèle (blocs+atomique, pool, et tranches statiques en référence), ≥ 5 exécutions, médiane, écart, pic mémoire (`/usr/bin/time -v`) ; seul sur la machine | C7, C8 | **non** (la mesure exige la machine seule) | done (docs/PERF.md) | tableau dans README + commande exacte |
+| C10 | Optimisations justifiées par C9 uniquement (sinon « aucune ») | C9 | non | done (D-09 : +5 à +10 %) | gain mesuré avant/après |
 
 ## Étape D — Vérification finale
 | Id | Tâche | Dép. | Parallélisable | Statut | Validation |

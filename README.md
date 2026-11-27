@@ -6,6 +6,9 @@ percentiles p50/p95/p99, lignes invalides comptées). Sortie texte ou JSON.
 
 > État : fonctionnel. Voir `docs/TASKS.md` et `docs/PERF.md`.
 
+## Méthode de développement
+Projet développé avec Claude Code, en développement piloté par spécification : la spec, le plan, les tâches et les décisions sont dans `docs/`, relus et validés par l'auteur.
+
 ## Compilation
 Prérequis (Ubuntu 24.04) : `g++-14`, `cmake` ≥ 3.28, `ninja-build` ; `clang-20`, `clang-tidy-20`,
 `clang-format-20` pour la qualité.

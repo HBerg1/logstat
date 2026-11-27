@@ -6,7 +6,7 @@
 
 namespace logstat {
 
-inline constexpr std::size_t kMaxLineSize = 64 * 1024;
+inline constexpr std::size_t kMaxLineSize = std::size_t{64} * 1024;
 
 enum class ParseError : std::uint8_t {
   TooLong,

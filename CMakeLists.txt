@@ -5,6 +5,8 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+# Aucun module C++ dans le projet : évite le scan de modules (fichiers .modmap que clang-tidy ne sait pas lire).
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 
 # Sanitizers : "address,undefined" ou "thread" (un preset les fixe).
 set(LOGSTAT_SANITIZE "" CACHE STRING "Sanitizers à activer (address,undefined | thread)")

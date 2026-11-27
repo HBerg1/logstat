@@ -16,7 +16,7 @@ Prérequis (Ubuntu 24.04) : `g++-14`, `cmake` ≥ 3.28, `ninja-build` ; `clang-2
 ```
 cmake --preset release && cmake --build --preset release && ctest --preset release
 ```
-Presets : `debug`, `release`, `asan-ubsan`, `tsan`.
+Presets : `debug`, `release`, `asan-ubsan`, `tsan`, `clang` (analyse statique : `clang-tidy` et `clang-format` tournent aussi en CI).
 
 ## Utilisation
 ```

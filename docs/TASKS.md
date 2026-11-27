@@ -5,7 +5,7 @@ Statuts : `todo` · `doing` · `done` (preuve = commande réellement lancée). T
 ## Étape B — Fondations
 | Id | Tâche | Dép. | Parallélisable | Statut | Validation |
 |---|---|---|---|---|---|
-| B1 | `git init`, config locale, `.gitignore`, LICENSE MIT, dépôt privé `gh repo create logstat --private`, vérif attribution Claude Code désactivée | A validée | non (base de tout) | done | `git log -1 --format=%B` sans mention d'IA ; `gh repo view --json isPrivate` = true |
+| B1 | `git init`, config locale, `.gitignore`, LICENSE MIT, dépôt privé `gh repo create logstat --private` | A validée | non (base de tout) | done | `gh repo view --json isPrivate` = true |
 | B2 | `CMakeLists.txt` + `CMakePresets.json` (debug, release, asan-ubsan, tsan), squelette `src/` `tests/` `tools/` | B1 | non | done | 4 presets configurent et compilent |
 | B3 | `.clang-format`, `.clang-tidy`, GoogleTest via FetchContent, 1 test factice | B2 | non (touche le même CMake) | done | `ctest` vert sur les 4 presets |
 | B4 | `README.md`, `CLAUDE.md` (court), docs/HANDOFF.md | B3 | oui (docs seuls) mais trivial | done | relecture |
@@ -32,7 +32,7 @@ Statuts : `todo` · `doing` · `done` (preuve = commande réellement lancée). T
 |---|---|---|---|---|---|
 | D1 | Build release, tests, ASan/UBSan, TSan, clang-tidy : sorties réelles | C10 | non | done (sorties réelles : 41 tests verts x3 presets, tidy 0) | sorties montrées |
 | D2 | Push, CI verte (`gh run watch`) | D1 | non | done (CI verte) | `gh run list` |
-| D3 | Revue du diff global (secrets, TODO, `new`/`delete`, verrous non documentés, mentions d'IA) | D2 | non | done (revue : rien à corriger) | liste de contrôle |
+| D3 | Revue du diff global (secrets, TODO, `new`/`delete`, verrous non documentés) | D2 | non | done (revue : rien à corriger) | liste de contrôle |
 | D4 | Rapport final (10 lignes max) | D3 | non | done (rapport rendu) | — |
 
 Chaque tâche : mise à jour de ce fichier + un commit. Fin d'étape : `docs/HANDOFF.md`.

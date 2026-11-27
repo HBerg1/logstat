@@ -36,3 +36,22 @@ jobs:
       - run: cmake --preset tsan
       - run: cmake --build --preset tsan
       - run: ctest --preset tsan
+
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Outils (LLVM 20)
+        run: |
+          sudo apt-get update && sudo apt-get install -y g++-14 ninja-build wget gnupg lsb-release software-properties-common
+          wget -q https://apt.llvm.org/llvm.sh
+          chmod +x llvm.sh
+          sudo ./llvm.sh 20
+          sudo apt-get install -y clang-tidy-20 clang-format-20
+          rm llvm.sh
+      - name: clang-format (sans modifier)
+        run: clang-format-20 --dry-run -Werror src/* tests/*.cpp tools/*.cpp
+      - name: Configuration (base de compilation pour clang-tidy)
+        run: cmake --preset clang
+      - name: clang-tidy
+        run: ls src/*.cpp tests/*.cpp tools/*.cpp | xargs -P "$(nproc)" -n 1 clang-tidy-20 -p build/clang --quiet

@@ -10,7 +10,7 @@ Outil CLI C++23 : analyse parallèle de logs d'accès web. Voir `docs/SPEC.md`, 
 - Configurer/compiler/tester : `cmake --preset <p> && cmake --build --preset <p> && ctest --preset <p>`
   avec `<p>` = `debug` | `release` | `asan-ubsan` | `tsan`
 - Format : `clang-format-20 -i src/* tests/*.cpp tools/*.cpp`
-- Lint : `cmake --preset clang && clang-tidy-20 -p build/clang <fichiers .cpp>`
+- Lint : `cmake --preset clang && clang-tidy-20 -p build/clang <fichiers .cpp>` (exécuté aussi par la CI, job `lint`)
 - Mesures : seul sur la machine, preset `release` (commande exacte dans le README quand C9 sera fait)
 
 ## Conventions
@@ -19,7 +19,7 @@ RAII, `const` par défaut, `std::span`/`std::string_view`, pas d'exceptions dans
 (ce qu'il protège), aucune variable globale modifiable.
 
 ## Commits
-Messages courts, à l'impératif, en français. Aucune mention d'IA, aucun Co-Authored-By.
+Messages courts, à l'impératif, en français.
 Pas de commit/push sans demande. `main` + branches `feat/...`.
 
 ## Interdits

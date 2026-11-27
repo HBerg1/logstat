@@ -10,3 +10,6 @@ compile_commands.json
 .cache/
 .vscode/
 .idea/
+
+# Réglages locaux de l'assistant
+.claude/settings.json
